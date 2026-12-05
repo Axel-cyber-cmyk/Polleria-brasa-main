@@ -34,3 +34,12 @@ jobs:
         run: npm run build
         env:
           CI: true
+
+      - name: Save the production build artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: brasa-peru-build
+          path: build/
+          if-no-files-found: error
+          retention-days: 7

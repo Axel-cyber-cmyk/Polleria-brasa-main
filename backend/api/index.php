@@ -10,6 +10,7 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
 if (preg_match('/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/', $origin)) {
     header('Access-Control-Allow-Origin: ' . $origin);
 }
@@ -27,7 +28,8 @@ $archivos = [
     'movimientos_economicos' => 'gastos_empresa.php',
     'clientes' => 'clientes.php',
     'consumos' => 'consumos.php',
-    'reservas' => 'reservas.php'
+    'reservas' => 'reservas.php',
+    'metricas' => 'metricas.php'
 ];
 
 $funciones = [
@@ -38,7 +40,8 @@ $funciones = [
     'movimientos_economicos' => 'api_movimientos_economicos',
     'clientes' => 'api_clientes',
     'consumos' => 'api_consumos',
-    'reservas' => 'api_reservas'
+    'reservas' => 'api_reservas',
+    'metricas' => 'api_metricas'
 ];
 
 try {
@@ -49,9 +52,11 @@ try {
 
     if (in_array($recurso, ['reporte_mensual', 'ventas_mensuales'], true)) {
         require_once __DIR__ . '/economia.php';
+
         if (economia_api_rutas($db, $recurso, $metodo)) {
             exit;
         }
+
         error_api('Recurso o método no disponible.', 404);
     }
 
