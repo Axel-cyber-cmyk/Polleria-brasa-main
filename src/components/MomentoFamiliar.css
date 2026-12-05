@@ -1,0 +1,193 @@
+.momento-familiar {
+  display: grid;
+  max-width: 1200px;
+  grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 60px);
+  margin: 64px auto 0;
+  padding: clamp(22px, 4vw, 42px);
+  border-radius: 20px;
+  background: #f1e5d4;
+}
+
+.momento-familiar__contenido {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.momento-familiar__kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: #a54830;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.momento-familiar__contenido h2 {
+  max-width: 360px;
+  margin: 0 0 12px;
+  color: #28221b;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.momento-familiar__contenido p {
+  max-width: 320px;
+  margin: 0;
+  color: #665b4d;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.momento-familiar__escena {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.momento-familiar__ilustracion {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.familia-brazo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 3.6s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+}
+
+.familia-brazo--izquierdo {
+  transform-origin: 12% 12%;
+  animation-name: compartir-izquierda;
+}
+
+.familia-brazo--derecho {
+  transform-origin: 88% 12%;
+  animation-name: compartir-derecha;
+  animation-delay: 1.2s;
+}
+
+.familia-brazo--nina {
+  transform-origin: 50% 8%;
+  animation-name: compartir-nina;
+  animation-delay: 2.1s;
+}
+
+.familia-persona {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: respirar-familia 4s ease-in-out infinite;
+}
+
+.familia-persona--derecha {
+  animation-delay: 1.3s;
+}
+
+.familia-persona--nina {
+  animation-delay: 2.2s;
+}
+
+.vapor {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vapor-de-la-fuente 1.8s ease-out infinite;
+}
+
+.vapor--uno {
+  animation-delay: 0s;
+}
+
+.vapor--dos {
+  animation-delay: 600ms;
+}
+
+.vapor--tres {
+  animation-delay: 1.2s;
+}
+
+@keyframes compartir-izquierda {
+  0%, 14%, 70%, 100% { transform: translate(0, 0) rotate(0); }
+  34%, 48% { transform: translate(6px, 6px) rotate(5deg); }
+}
+
+@keyframes compartir-derecha {
+  0%, 14%, 70%, 100% { transform: translate(0, 0) rotate(0); }
+  34%, 48% { transform: translate(-6px, 6px) rotate(-5deg); }
+}
+
+@keyframes compartir-nina {
+  0%, 14%, 70%, 100% { transform: translate(0, 0) rotate(0); }
+  34%, 48% { transform: translate(4px, 5px) rotate(4deg); }
+}
+
+@keyframes respirar-familia {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes vapor-de-la-fuente {
+  0% { opacity: 0; transform: translateY(5px); }
+  38% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+@media (max-width: 760px) {
+  .momento-familiar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 42px;
+    padding: clamp(18px, 5vw, 28px);
+  }
+
+  .momento-familiar__contenido {
+    max-width: 520px;
+  }
+
+  .momento-familiar__contenido h2 {
+    max-width: 440px;
+    font-size: clamp(27px, 6vw, 36px);
+  }
+
+  .momento-familiar__contenido p {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .momento-familiar {
+    gap: 18px;
+    margin-top: 34px;
+    border-radius: 14px;
+  }
+
+  .momento-familiar__contenido h2 {
+    font-size: 28px;
+  }
+
+  .momento-familiar__contenido p {
+    font-size: 14px;
+  }
+
+  .momento-familiar__escena {
+    margin: 0 -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .familia-brazo,
+  .familia-persona,
+  .vapor {
+    animation: none;
+  }
+
+  .vapor { opacity: 0; }
+}

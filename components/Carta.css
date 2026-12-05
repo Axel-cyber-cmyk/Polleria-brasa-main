@@ -1,0 +1,168 @@
+/* Vista de carta */
+.carta-page {
+  min-height: 850px;
+  padding: 60px 5% 150px;
+  background: #fbf8ef;
+}
+
+.carta-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto 44px;
+}
+
+.carta-search {
+  display: flex;
+  width: 323px;
+  min-height: 54px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 17px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  background: #fffdfa;
+}
+
+.carta-search i {
+  color: #111;
+  font-size: 21px;
+}
+
+.carta-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #171717;
+  font-size: 17px;
+}
+
+.carta-search input::placeholder {
+  color: #999;
+}
+
+.carta-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.carta-categoria {
+  min-width: 98px;
+  min-height: 54px;
+  padding: 0 20px;
+  border: 1px solid #171717;
+  border-radius: 15px;
+  background: transparent;
+  color: #171717;
+  font-size: 16px;
+}
+
+.carta-categoria.activa {
+  border-color: #cc3028;
+  background: #cc3028;
+  color: #fff;
+}
+
+.carta-listado {
+  max-width: 1230px;
+  min-height: 666px;
+}
+
+.carta-plato {
+  display: grid;
+  height: 321px;
+  grid-template-rows: 150px 38px 48px 1fr;
+  justify-items: center;
+  padding: 11px 12px 14px;
+  border-radius: 20px;
+  background: #fbf5eb;
+  text-align: center;
+}
+
+.carta-plato__foto {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin: 0;
+  border: 0;
+  border-radius: 19px 19px 0 0;
+  object-fit: cover;
+}
+
+.carta-plato h2 {
+  align-self: end;
+  margin: 0;
+  color: #191919;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.carta-plato > span {
+  align-self: start;
+  margin-top: 4px;
+  color: #171717;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.carta-plato__precio {
+  align-self: start;
+  min-width: 134px;
+  margin: 7px 0 0;
+  padding: 0;
+  border: 0;
+  color: #ff1111;
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .carta-toolbar {
+    flex-direction: column;
+    margin-bottom: 35px;
+  }
+
+  .carta-search {
+    width: min(100%, 450px);
+  }
+
+  .carta-categorias {
+    justify-content: center;
+  }
+
+  .carta-listado {
+    min-height: 1368px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .carta-page {
+    min-height: 0;
+    padding: 30px 4% 70px;
+  }
+
+  .carta-listado {
+    min-height: 1112px;
+  }
+
+  .carta-toolbar {
+    gap: 14px;
+    margin-bottom: 25px;
+  }
+
+  .carta-categorias {
+    gap: 7px;
+  }
+
+  .carta-categoria {
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+}

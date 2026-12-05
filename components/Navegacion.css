@@ -1,0 +1,135 @@
+/* Variables de color usadas por el menú */
+:root {
+  --brasa: #171717;
+  --rojo: #cc3028;
+  --dorado: #e8c436;
+}
+
+/* Fondo del header */
+.navbar-brasa {
+  background-color: var(--brasa);
+}
+
+.navbar-brasa .navbar-nav {
+  gap: 5rem;
+}
+
+/* Logo */
+.navbar-brasa .navbar-brand img {
+  width: 165px;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+/* Enlaces del menú */
+.navbar-brasa .nav-link {
+  padding: 1rem;
+  color: #f4f4f4;
+}
+
+/* Enlace activo y efecto al pasar el cursor */
+.navbar-brasa .nav-link.active,
+.navbar-brasa .nav-link:hover {
+  border-bottom: 2px solid var(--dorado);
+  color: #fff !important;
+}
+
+/* Botón para abrir el menú en pantallas pequeñas */
+.navbar-brasa .navbar-toggler {
+  border-color: #aaa;
+}
+
+    .navbar-brasa .navbar-toggler-icon {
+      filter: brightness(0) invert();
+    }
+
+/* Botón Ingresar */
+.btn-ingresar {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--rojo);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Estados del botón Ingresar */
+.navbar-brasa .btn-ingresar:hover,
+.navbar-brasa .btn-ingresar:focus {
+  background-color: #aa251f;
+  color: #fff;
+}
+
+.navbar-contenido {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar-brasa .navbar-nav {
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Ajustes del menú en pantallas pequeñas */
+@media (max-width: 767px) {
+  .navbar-brasa .nav-link {
+    padding: 0.55rem;
+  }
+}
+
+.session-toggle:checked ~ .navbar .btn-ingresar {
+  display: none;
+}
+
+.cuenta-menu {
+  display: none;
+  margin-right: 12px;
+}
+
+.session-toggle:checked ~ .navbar .cuenta-menu {
+  display: block;
+}
+
+.cuenta-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.cuenta-avatar img {
+  width: 58px;
+  height: 58px;
+  border: 2px solid #e8c436;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cuenta-avatar > i {
+  font-size: 20px;
+  transition: transform 160ms ease;
+}
+
+.cuenta-avatar[aria-expanded="true"] > i {
+  transform: rotate(90deg);
+}
+
+.cuenta-menu .dropdown-menu {
+  min-width: 190px;
+  margin-top: 12px;
+  border: 1px solid #e8c436;
+  border-radius: 10px;
+}
+
+.cuenta-cerrar-sesion {
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .cuenta-menu {
+    margin: 12px 0 0;
+  }
+}

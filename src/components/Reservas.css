@@ -1,0 +1,415 @@
+
+/* CONFIGURACION GENERAL */
+.pagina-reservas {
+  width: 100%;
+  min-height: 100%;
+  background-color: #fbf8f0;
+  font-family: Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+/* TITULO */
+.titulo-reservas {
+  margin-bottom: 30px;
+}
+
+.titulo-reservas h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.titulo-reservas p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* FILTROS */
+.filtros-reservas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filtro-fecha,
+.filtro-estado,
+.filtro-busqueda {
+  min-width: 0;
+  height: 48px;
+  background-color: white;
+  border: 1px solid #e5e1d8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  gap: 10px;
+}
+
+.filtro-fecha input,
+.filtro-estado select,
+.filtro-busqueda input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #444;
+  font-size: 13px;
+}
+
+.filtro-estado select {
+  cursor: pointer;
+}
+
+/* TABLA */
+.tarjeta-tabla-reservas {
+  background-color: white;
+  border: 1px solid #e9e5dc;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px #00000008;
+}
+
+.tabla-desplazable {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-desplazable table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabla-desplazable th {
+  color: #777;
+  font-weight: normal;
+  padding: 15px 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.tabla-desplazable td {
+  padding: 17px 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.tabla-desplazable tbody tr:hover {
+  background-color: #faf8f3;
+}
+
+/* ESTADOS */
+.estado-reserva {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.estado-reserva.confirmada {
+  background-color: #d9f2df;
+  color: #237a38;
+}
+
+.estado-reserva.pendiente {
+  background-color: #292929;
+  color: white;
+}
+
+.estado-reserva.cancelada {
+  background-color: #f1e7e6;
+  color: #8d3328;
+}
+
+/* BOTONES DE ACCIONES */
+.acciones-reserva {
+  white-space: nowrap;
+}
+
+.acciones-reserva button {
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  margin-right: 6px;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.boton-editar {
+  background-color: #fff0bd;
+  color: #8a6500;
+}
+
+.boton-editar:hover {
+  background-color: #ffe39a;
+}
+
+.boton-eliminar {
+  background-color: #fce4e2;
+  color: #c62828;
+}
+
+.boton-eliminar:hover {
+  background-color: #f8ceca;
+}
+
+/* MENSAJE CUANDO NO HAY RESERVAS */
+.sin-reservas {
+  text-align: center;
+  color: #777;
+  padding: 30px !important;
+}
+
+.error-reservas {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 1px solid #efc9c5;
+  border-radius: 9px;
+  background: #fff4f2;
+  color: #982d22;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ================================= */
+/* POPUPS */
+/* ================================= */
+
+/* FONDO */
+.fondo-popup {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* CONTENIDO GENERAL */
+.contenido-popup {
+  background-color: white;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  margin: auto;
+}
+
+/* ENCABEZADO */
+.encabezado-popup {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.encabezado-popup h2,
+.contenido-popup h2 {
+  font-size: 23px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.encabezado-popup p,
+.contenido-popup p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ICONOS */
+.icono-popup {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.icono-editar {
+  color: #e6ae00;
+}
+
+.icono-eliminar {
+  color: #d93025;
+}
+
+/* FORMULARIO */
+.formulario-reserva {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  text-align: left;
+}
+
+.campo-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo-popup label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #444;
+}
+
+.campo-popup input,
+.campo-popup select {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid #e5e1d8;
+  border-radius: 7px;
+  background-color: #fff;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+.campo-popup input:focus,
+.campo-popup select:focus {
+  border-color: #e6ae00;
+}
+
+/* BOTONES DEL POPUP */
+.acciones-popup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.acciones-popup button {
+  min-height: 40px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+/* CANCELAR */
+.boton-cancelar-popup {
+  background-color: #eeeeee;
+  color: #444;
+}
+
+.boton-cancelar-popup:hover {
+  background-color: #dddddd;
+}
+
+/* GUARDAR */
+.boton-guardar-popup {
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.boton-guardar-popup:hover {
+  background-color: #333333;
+}
+
+/* CONFIRMAR ELIMINACION */
+.boton-confirmar-eliminar {
+  background-color: #d93025;
+  color: white;
+}
+
+.boton-confirmar-eliminar:hover {
+  background-color: #b9231a;
+}
+
+/* ICONOS DENTRO DE BOTONES */
+.acciones-popup button i {
+  margin-right: 6px;
+}
+
+/* AVISO DE SIMULACION */
+.aviso-simulacion {
+  background-color: #fbf8f0;
+  padding: 11px;
+  border-radius: 7px;
+  color: #777 !important;
+  font-size: 12px !important;
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+.aviso-simulacion i {
+  margin-right: 6px;
+}
+
+/* POPUP DE ELIMINAR */
+.popup-eliminar {
+  max-width: 420px;
+}
+
+.popup-eliminar > p {
+  margin-bottom: 12px;
+}
+
+.popup-eliminar strong {
+  color: #1a1a1a;
+}
+
+/* ADAPTACION A PANTALLAS PEQUEÑAS */
+@media (max-width: 900px) {
+  .filtros-reservas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtro-busqueda {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .filtros-reservas {
+    grid-template-columns: 1fr;
+  }
+
+  .filtro-busqueda {
+    grid-column: auto;
+  }
+
+  .tarjeta-tabla-reservas {
+    padding: 12px;
+  }
+
+  .contenido-popup {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .formulario-reserva {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .acciones-popup {
+    flex-direction: column-reverse;
+  }
+
+  .acciones-popup button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,300 @@
+.pagina-clientes {
+  width: 100%;
+  min-height: 100%;
+  background-color: #fbf8f0;
+  font-family: Arial, sans-serif;
+  color: #1a1a1a;
+}
+.titulo-clientes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.titulo-clientes h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 500;
+}
+.titulo-clientes p {
+  margin: 0;
+  color: #777;
+  font-size: 15px;
+}
+.boton-nuevo-pedido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #c62828;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.boton-nuevo-pedido:hover {
+  background: #a91f1f;
+  color: #fff;
+  text-decoration: none;
+}
+.error-reservas {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 1px solid #efc9c5;
+  border-radius: 9px;
+  background: #fff4f2;
+  color: #982d22;
+  font-size: 13px;
+}
+.seccion-clientes {
+  background: #fbf8f0;
+  margin-top: 25px;
+}
+.buscador-clientes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e3e0da;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 15px;
+}
+.buscador-clientes input {
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #333;
+  font-size: 14px;
+  background: transparent;
+}
+.buscador-clientes:focus-within {
+  border-color: #b9aa8e;
+  box-shadow: 0 0 0 3px rgb(185 170 142 / 15%);
+}
+.contenedor-tabla-clientes {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+.tabla-clientes {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  background: #fff;
+}
+.tabla-clientes th {
+  background: #f1ede4;
+  color: #333;
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabla-clientes td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.tabla-clientes tbody tr:hover {
+  background-color: #faf8f3;
+}
+.tabla-clientes th:first-child,
+.tabla-clientes td:first-child {
+  width: 42px;
+}
+.tabla-clientes th:last-child,
+.tabla-clientes td:last-child {
+  width: 180px;
+  min-width: 180px;
+  text-align: center;
+}
+.boton-editar-cliente {
+  border: 2px solid #26a269;
+  border-radius: 2px;
+  padding: 7px 11px;
+  color: #17844f;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.boton-editar-cliente:hover,
+.boton-editar-cliente:focus-visible {
+  background: #26a269;
+  color: #fff;
+}
+.boton-editar-cliente:focus-visible,
+.boton-nuevo-pedido:focus-visible,
+.modal-cliente button:focus-visible,
+.formulario-editar-cliente input:focus-visible,
+.formulario-editar-cliente select:focus-visible {
+  outline: 3px solid rgb(38 162 105 / 25%);
+  outline-offset: 2px;
+}
+.modal-cliente-fondo {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 48%);
+}
+.modal-cliente {
+  width: min(100%, 480px);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 22%);
+}
+.modal-cliente-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.modal-cliente-cabecera h2 {
+  margin: 0 0 6px;
+  color: #222;
+  font-size: 22px;
+}
+.modal-cliente-cabecera p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+.modal-cliente-cerrar {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f1ec;
+  color: #333;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.formulario-editar-cliente {
+  display: grid;
+  gap: 9px;
+}
+.formulario-editar-cliente label {
+  margin-top: 8px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+}
+.formulario-editar-cliente input,
+.formulario-editar-cliente select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #d8d5ce;
+  border-radius: 7px;
+  color: #222;
+  background: #fff;
+  font: inherit;
+}
+.acciones-editar-cliente {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.acciones-editar-cliente button {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.acciones-editar-cliente button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.boton-cancelar-cliente {
+  border: 1px solid #d0ccc4;
+  background: #fff;
+  color: #444;
+}
+.boton-guardar-cliente {
+  border: 1px solid #c62828;
+  background: #c62828;
+  color: #fff;
+}
+.boton-guardar-cliente:hover:not(:disabled) {
+  background: #a91f1f;
+}
+@media (max-width: 600px) {
+  .titulo-clientes {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .boton-nuevo-pedido {
+    width: 100%;
+  }
+  .modal-cliente {
+    padding: 20px;
+  }
+  .acciones-editar-cliente {
+    flex-direction: column-reverse;
+  }
+}
+
+.mensaje-consumo-cliente {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 1px solid #b9ddc8;
+  border-radius: 8px;
+  background: #eff9f2;
+  color: #23643e;
+  font-size: 13px;
+}
+.acciones-cliente {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 170px;
+}
+.boton-consumo-cliente {
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  padding: 6px 7px;
+  color: #a51f1f;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.boton-consumo-cliente:hover:not(:disabled) {
+  color: #fff;
+  background: #c62828;
+}
+.boton-consumo-cliente:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+.estado-ganador-edicion {
+  padding: 10px 11px;
+  border: 1px solid #e4e0d8;
+  border-radius: 7px;
+  background: #f8f6f1;
+  color: #46423b;
+  font-size: 14px;
+}
