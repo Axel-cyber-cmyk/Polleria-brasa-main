@@ -9,9 +9,23 @@ CREATE TABLE IF NOT EXISTS clientes (
   nombre VARCHAR(120) NOT NULL,
   correo VARCHAR(190) NOT NULL,
   telefono VARCHAR(24) NOT NULL,
+  recompensa VARCHAR(150) NULL,
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_clientes_correo (correo)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS consumos_clientes (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  cliente_id INT UNSIGNED NOT NULL,
+  fecha_consumo DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_consumos_cliente_fecha (cliente_id, fecha_consumo),
+  CONSTRAINT fk_consumos_cliente
+    FOREIGN KEY (cliente_id)
+    REFERENCES clientes (id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS mesas (
@@ -23,7 +37,7 @@ CREATE TABLE IF NOT EXISTS mesas (
   UNIQUE KEY uq_mesas_numero (numero)
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS productos (
+CREATE TABLE IF NOT EXISTS carta (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nombre VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255) NOT NULL DEFAULT '',
@@ -35,8 +49,8 @@ CREATE TABLE IF NOT EXISTS productos (
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_productos_nombre (nombre),
-  KEY idx_productos_publicado_categoria (publicado, categoria)
+  UNIQUE KEY uq_carta_nombre (nombre),
+  KEY idx_carta_publicado_categoria (publicado, categoria)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS reservas (
@@ -64,7 +78,7 @@ INSERT INTO mesas (numero, capacidad, estado) VALUES
   (10, 8, 'disponible'), (11, 8, 'disponible'), (12, 8, 'disponible')
 ON DUPLICATE KEY UPDATE numero = VALUES(numero);
 
-INSERT INTO productos (nombre, descripcion, categoria, precio, imagen, publicado, favorito) VALUES
+INSERT INTO carta (nombre, descripcion, categoria, precio, imagen, publicado, favorito) VALUES
   ('1/4 Pollo', 'Con papas y ensalada', 'Pollos', 18.00, '/img/un%20cuarto%20de%20pollo.webp', 1, 1),
   ('1/2 Pollo', 'Con papas y ensalada', 'Pollos', 32.00, '/img/medio%20pollo.webp', 1, 1),
   ('Pollo Entero', 'Con papas y ensalada', 'Pollos', 58.00, '/img/pollo%20entero.webp', 1, 1),
@@ -74,3 +88,14 @@ INSERT INTO productos (nombre, descripcion, categoria, precio, imagen, publicado
   ('Chicha Morada', 'Jarra de 1 litro', 'Bebidas', 12.00, '/img/chicha%20morada.webp', 1, 0),
   ('Gaseosa 1.5L', 'Bebida fría para compartir', 'Bebidas', 10.00, '/img/gaseosa_litro_y_medio.webp', 1, 0)
 ON DUPLICATE KEY UPDATE nombre = VALUES(nombre);
+
+CREATE TABLE IF NOT EXISTS metricas_web_vitals (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre ENUM('CLS', 'FCP', 'INP', 'LCP', 'TTFB') NOT NULL,
+  valor DECIMAL(14, 3) UNSIGNED NOT NULL,
+  calificacion ENUM('good', 'needs-improvement', 'poor') NOT NULL,
+  ruta VARCHAR(255) NOT NULL DEFAULT '/',
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_metricas_nombre_fecha (nombre, creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
